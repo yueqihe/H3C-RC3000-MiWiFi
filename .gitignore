@@ -1,0 +1,11 @@
+/.venv/
+/inputs/
+/out/
+__pycache__/
+*.bin
+*.dtb
+*.itb
+*.ubi
+*.squashfs
+*.tar
+*.log

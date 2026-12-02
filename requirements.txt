@@ -1,0 +1,2 @@
+dissect.squashfs==1.12
+fdt==0.3.3
