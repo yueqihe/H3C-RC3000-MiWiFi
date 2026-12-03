@@ -9,6 +9,7 @@ import tarfile
 
 from dissect.squashfs import SquashFS
 from kernel import sha
+from h3c_port import network_link
 
 TOOLS = Path(__file__).resolve().parent
 NATIVE_INIT = b'#!/bin/sh\nexec /sbin/init "$@"\n'
@@ -244,6 +245,7 @@ def assemble_native(ra81_root: bytes, h3c_wifi: Path, mtdparts: str):
         'etc/config/xqled': (led_config, stat.S_IMODE(led_mode)),
     }
     files.update(native_setup_assets(entries))
+    files.update(network_link.replacements(entries))
     for directory, suffix in (('icons', ''), ('icons', '_on'), ('topograph', ''), ('topograph', '_on')):
         images = f'www/xiaoqiang/web/img/{directory}'
         source = f'{images}/router_ra81_101{suffix}.png'
