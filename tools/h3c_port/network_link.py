@@ -5,6 +5,7 @@ import stat
 
 
 PHY_SWITCH = 'lib/xq-misc/phy_switch.sh'
+NETWORK_FUNCTIONS = 'lib/network/network_func_lib.sh'
 
 
 def patch_phy_switch(source):
@@ -21,6 +22,15 @@ def patch_phy_switch(source):
         if count != 1:
             raise ValueError(f'Unexpected RA81 {name.decode()} definition')
     return source
+
+
+def patch_portmap(source):
+    # On this board, switch port 4 is LAN3. Only the separate WAN PHY
+    # should control the carrier on eth0.
+    original = b'\techo eth0 > /proc/portmap/4\n'
+    if source.count(original) != 2:
+        raise ValueError('Unexpected RA81 WAN port mapping')
+    return source.replace(original, b'\t[ -f /proc/portmap/4 ] && echo 0 > /proc/portmap/4\n')
 
 
 # These are the original logical report numbers. The three LAN jacks are
@@ -47,8 +57,10 @@ fi
 
 def replacements(entries):
     phy_mode, source, _, _ = entries[PHY_SWITCH]
+    network_mode, network_functions, _, _ = entries[NETWORK_FUNCTIONS]
     ethstatus_mode, _, _, _ = entries['sbin/ethstatus']
     return {
         PHY_SWITCH: (patch_phy_switch(source), stat.S_IMODE(phy_mode)),
+        NETWORK_FUNCTIONS: (patch_portmap(network_functions), stat.S_IMODE(network_mode)),
         'sbin/ethstatus': (ETHSTATUS, stat.S_IMODE(ethstatus_mode)),
     }
