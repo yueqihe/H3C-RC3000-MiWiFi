@@ -1,5 +1,12 @@
 # H3C RC3000 移植 MiWiFi
 
+| 版本 | 固件基底 | 入口 |
+| --- | --- | --- |
+| AX3000 原版移植 | Redmi AX3000（RA81）1.0.68 | [本地构建与实机记录](#ax3000-原版移植) |
+| AX3000 V2 移植 | 小米 AX3000 v2（RA80V2）1.0.37 | [V2 测试版下载](https://github.com/yueqihe/H3C-RC3000-MiWiFi/releases/tag/ax3000-v2-1.0.37) · [适用范围与刷写说明](docs/ax3000-v2.md) |
+
+## AX3000 原版移植
+
 适用于 **H3C RC3000 D0 Y2 / VER.A**。使用 Redmi AX3000（RA81）1.0.68 作为系统基础，保留 H3C U-Boot。开机从本机 APPSBLENV 读取 SN 和基准 MAC，从本机 ART 读取两路无线校准。板级适配包含交换机接口、双频无线、指示灯、Reset 与 WPS。
 
 恢复出厂后，2.4 GHz 和 5 GHz 都广播开放的 `MI-RC3000`。连接后打开 `192.168.31.1`，通过初始化向导设置 Wi-Fi 和管理密码。
